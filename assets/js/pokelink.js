@@ -321,6 +321,9 @@ export var V3;
             const component = fromBinary(schema, pokemon.subComponents[key].value);
             let temp = {};
             temp[key] = JSON.parse(toJsonString(schema, component, { alwaysEmitImplicit: true }));
+            if (key === "moves") {
+                temp[key] = temp[key]["moves"];
+            }
             flatPokemon = { ...flatPokemon, ...temp };
         }
         return flatPokemon;

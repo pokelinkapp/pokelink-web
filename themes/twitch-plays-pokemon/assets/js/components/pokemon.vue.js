@@ -45,14 +45,14 @@ export default defineComponent({
         </div>
 
         <div class="moves" v-if="!this.pokemon.isEgg">
-          <div v-for="index in this.pokemon.moves.length" class="move">
+          <div v-for="(move, index) in this.pokemon.moves" class="move">
             <div class="move__icon"></div>
             <div class="move__name">
               <svg>
-                <text x="50%" y="28" fill="white" text-anchor="middle">{{ this.pokemon.translations.locale.moves[index].name }} {{ this.pokemon.moves[index].pp }}</text>
+                <text x="50%" y="28" fill="white" text-anchor="middle">{{ this.pokemon.translations.locale.moves[index]?.name }} {{ move.pp }}</text>
               </svg>
             </div>
-            <div class="move__pp">{{this.pokemon.moves[index].pp}}</div>
+            <div class="move__pp">{{move.pp}}</div>
           </div>
         </div>
 
@@ -77,6 +77,7 @@ export default defineComponent({
         V3.onSpriteTemplateUpdate(() => {
             vm.$forceUpdate();
         });
+        console.log(this.pokemon);
     },
     methods: {
         getViewBox(moveName) {

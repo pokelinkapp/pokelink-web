@@ -445,6 +445,10 @@ export namespace V3 {
             let temp: { [key: string]: any } = {}
             temp[key] = JSON.parse(toJsonString(schema!, component, {alwaysEmitImplicit: true}))
 
+            if (key === "moves") {
+                temp[key] = temp[key]["moves"]
+            }
+
             flatPokemon = {...flatPokemon, ...temp}
         }
 
